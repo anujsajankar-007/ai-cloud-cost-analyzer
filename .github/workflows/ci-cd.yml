@@ -1,0 +1,49 @@
+
+name: AI Cloud Cost Analyzer CI/CD
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build-and-test:
+    name: Build and Test Docker Application
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Check Python Syntax
+        run: python -m compileall -q .
+
+      - name: Build Docker Image
+        run: docker build -t ai-cloud-cost-analyzer .
+
+      - name: Run Docker Container
+        run: |
+          docker run -d \
+            --name cloud-cost-test \
+            -p 8501:8501 \
+            ai-cloud-cost-analyzer
+
+      - name: Test Streamlit Health
+        run: |
+          for i in {1..20}; do
+            if curl -fsS http://localhost:8501/_stcore/health; then
+              echo "Streamlit application is healthy!"
+              exit 0
+            fi
+            sleep 3
+          done
+
+          docker logs cloud-cost-test
+          exit 1
+
+      - name: Stop Test Container
+        if: always()
+        run: docker rm -f cloud-cost-test || true

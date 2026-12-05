@@ -1,0 +1,8 @@
+venv/
+__pycache__/
+*.pyc
+.env
+*.tar
+build.log
+.streamlit/secrets.toml
+.pytest_cache/

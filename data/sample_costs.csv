@@ -1,0 +1,12 @@
+
+service,cost
+Amazon EC2,482.60
+Amazon RDS,216.40
+Amazon S3,74.25
+AWS Lambda,18.60
+Amazon CloudWatch,39.80
+AWS Data Transfer,96.30
+Amazon VPC,112.50
+Amazon SNS,4.20
+Amazon SQS,7.80
+AWS KMS,3.60
